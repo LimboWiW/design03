@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иван | Сайты и рекламный дизайн</title>
+<meta name="description" content="Портфолио Ивана, веб-дизайнера из Улан-Удэ. Лендинги, сайты с каталогом и онлайн-записью, рекламные баннеры и афиши.">
+<meta name="theme-color" content="#f8f4ec"><meta property="og:image" content="/3.webp">
+<link rel="icon" href="mark.svg"><link rel="preload" href="Playfair.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header class="wrap"><button class="logo" data-go="home"><img src="mark.svg" alt="">Иван<span>.дизайн</span></button>
+<nav id="links"><button data-go="work">Работы</button><button data-go="services">Услуги</button><button data-go="about">Обо мне</button></nav>
+<button class="pill dark contact">Обсудить проект <b>↗</b></button><button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button></header>
+<main id="home">
+<section class="hero wrap"><div class="intro">
+<div class="eyebrow"><span class="dot"></span> Веб-дизайнер <span class="slash">/</span> Улан-Удэ</div>
+<h1>Сайты и<br><em>реклама</em></h1>
+<p>Я Иван. Создаю лендинги и&nbsp;сайты для бизнеса, придумываю баннеры и&nbsp;афиши.</p>
+<button class="pill wine" data-go="work">Смотреть работы <b>↓</b></button>
+</div>
+<div class="show"><div id="deck" aria-label="Избранные постеры"></div>
+<div class="pager"><button aria-label="Предыдущий постер" id="prev">←</button><span id="count" aria-live="polite"></span><button aria-label="Следующий постер" id="next">→</button></div></div></section>
+<div class="ribbon" aria-hidden="true"><div id="belt"></div></div>
+<section class="wrap block" id="work"><div class="heading"><h2>Работы<sup>22</sup></h2>
+<div class="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Постеры</button><button aria-pressed="false">Баннеры</button></div></div>
+<p class="note">Воплощу вашу идею в любом стиле. От строгого минимализма до смелого коллажа.</p><div id="gallery"></div></section>
+<section class="block wrap" id="services"><h2>Услуги</h2>
+<details open><summary>Лендинги</summary><p>Соберу на одной странице всё, что нужно клиенту для решения. Для ресторана это меню и бронирование, для концерта это программа и билеты.</p></details>
+<details><summary>Сайты для бизнеса</summary><p>Разработаю сайт с каталогом, фильтрами или онлайн-записью. Продумаю, как вам обновлять данные, а посетителю находить нужное с телефона.</p></details>
+<details><summary>Сайты-портфолио</summary><p>Помогу отобрать проекты, расставлю акценты и соберу галерею. У каждой работы будет своя история и понятный способ связаться с вами.</p></details>
+<details><summary>Баннеры и афиши</summary><p>Придумаю образ и короткий заголовок для вашей акции или события. Адаптирую композицию под ленту, сторис и широкий экран.</p></details></section>
+<section id="about" class="wrap block"><img src="22.webp" loading="lazy" alt="Коллаж с глазами леопарда и образцами бумаги"><div><h2>Я <em>Иван</em></h2><p>Живу в Улан-Удэ, работаю удалённо. В начале проекта спрашиваю, кто ваш клиент и что ему нужно сделать на сайте.</p><p>Для рекламы лендинга я взял вопрос «Вас ищут. Найдут?» и поставил между строк взгляд леопарда. Так я работаю и с сайтами. Нахожу одну идею и строю вокруг неё страницу.</p><button class="pill dark contact">Обсудить проект <b>↗</b></button></div></section>
+</main>
+<footer class="wrap"><h2>Напишите <em>мне</em></h2><div class="addresses"></div><button data-go="home">Наверх ↑</button></footer>
+<dialog id="viewer" aria-label="Просмотр работы"><button class="close" aria-label="Закрыть">×</button><img id="large" alt=""><div class="viewerbar"><button id="back" aria-label="Назад">←</button><span id="caption" aria-live="polite"></span><button id="forward" aria-label="Вперёд">→</button></div></dialog>
+<dialog id="talk" aria-label="Контакты Ивана"><button class="close" aria-label="Закрыть">×</button><h2>Обсудим<br><em>проект?</em></h2><p>Расскажите, чем занимаетесь и что хотите сделать. Если есть пример, пришлите ссылку.</p><div class="addresses"></div></dialog>
+<template id="contacts"><a href="https://t.me/vanyushechka" target="_blank" rel="noopener noreferrer">Telegram <strong>@vanyushechka ↗</strong></a><a href="mailto:litvincevvania@gmail.com">Почта <strong>litvincevvania@gmail.com</strong></a><a href="tel:+79834221946">Звонок <strong>+7 983 422-19-46</strong></a><button class="copy">MAX <strong aria-live="polite">Скопировать номер</strong></button></template>
+</body></html>
+
+
