@@ -1,4 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alphaart03.ru/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://alphaart03.ru/</loc>
+    <image:image><image:loc>https://alphaart03.ru/0.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/5.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/11.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/15.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/17.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/18.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/13.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/7.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/6.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/16.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/20.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/19.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/12.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/9.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/10.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/21.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/8.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/14.webp</image:loc></image:image>
+    <image:image><image:loc>https://alphaart03.ru/22.webp</image:loc></image:image>
+  </url>
 </urlset>
