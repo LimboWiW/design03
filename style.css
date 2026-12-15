@@ -68,23 +68,3 @@ footer>button{padding-block:10px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 @media(max-width:720px){.hero .intro p{max-width:21em;text-wrap:pretty}#about img{object-position:center 38%}}
-
-.calls,.filmbar:not([hidden]){display:flex;align-items:center;gap:clamp(14px,2vw,36px)}
-#watch{font-weight:750;color:var(--wine);padding-block:12px}
-#watch:before{content:'';display:inline-block;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;margin-right:8px}
-#watch:hover{text-decoration:underline;text-underline-offset:5px}
-#reel{background:#211b19;color:#fff7e9;position:relative}
-#reel video{display:block;width:100%;height:auto;cursor:pointer;aspect-ratio:3;object-fit:contain}
-.filmbar{padding:5px 5.8vw;font-size:14px;font-weight:700}
-.filmbar button{min-height:44px}
-.playback{min-width:72px;text-align:left}
-.timeline{flex:1;background:#ffffff42;height:2px}
-.timeline div{background:#fff7e9;height:100%;transform-origin:left;transform:scaleX(0)}
-.time{font-variant-numeric:tabular-nums}
-#work:before{display:none}
-#reel:fullscreen,#reel.enlarged{display:flex;flex-direction:column;justify-content:center;background:#100e0e}
-#reel.enlarged{position:fixed;inset:0;z-index:10}
-#reel:fullscreen video,#reel.enlarged video{max-height:calc(100dvh - 60px)}
-body:has(.enlarged){overflow:hidden}
-@media(max-width:720px){.calls{font-size:14px;gap:20px}.filmbar{font-size:12px;padding:1px 5vw}.playback{min-width:58px}.hero{padding-bottom:26px}}
-@media(max-width:360px){.calls{gap:10px;font-size:13px}.calls .pill{padding-inline:14px}}
