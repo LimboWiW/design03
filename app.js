@@ -1,7 +1,9 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const names=['Реклама для вашего бизнеса','Все на концерт','Столик на двоих','Вас ищут. Найдут?','Покажите свои работы','Запись без звонка','Ваша витрина','Пора на старт','Громче слов','Лендинг, который заметят','Лендинг с характером','Бодро · Кофе с собой','Стебель · Доставка букетов','Волна · Школа плавания','Дубль · Студия звукозаписи','Тихая роскошь · Перламутр','Выше кольца · Баскетбол','На Байкал · Летние туры','После заката · Парфюмерия','Вишнёвый бум · Лимонад','Линия тела · Балет','Вот это пух · Груминг']
-const deck=[3,0,1,6,9], order=[0,5,1,11,15,17,18,13,2,7,6,16,20,19,12,9,3,10,21,4,8,14]
+const pieces=Array.from(all('#gallery .piece'))
+const order=pieces.map(b=>Number(b.dataset.id))
+const names=Object.fromEntries(pieces.map(b=>[b.dataset.id,b.getAttribute('aria-label')]))
+const deck=[3,0,1,6,9]
 let current=0,list=order,selected=0
 const menu=$('#menu'),links=$('nav'),viewer=$('#viewer'),talk=$('#talk'),large=$('#large')
 function toggle(on){links.classList.toggle('open',on);menu.setAttribute('aria-expanded',on)}
@@ -10,7 +12,7 @@ all('[data-go]').forEach(b=>b.onclick=()=>{
  toggle(false)
  window.scrollTo({top:b.dataset.go==='home'?0:$('#'+b.dataset.go).getBoundingClientRect().top+scrollY,behavior:reduced.matches?'instant':'smooth'})
 })
-all('.addresses').forEach(el=>el.append($('#contacts').content.cloneNode(true)))
+$('#talk .addresses').append(...Array.from($('footer .addresses').children,el=>el.cloneNode(true)))
 all('.contact').forEach(b=>b.onclick=()=>{toggle(false);talk.showModal()})
 all('.copy').forEach(b=>b.onclick=async()=>{
  const txt=b.querySelector('strong')
@@ -64,10 +66,13 @@ $('#belt').innerHTML=Array(4).fill(['Лендинги','Сайты с катал
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{rootMargin:'60px'})
 function gallery(filter){
  const ids=order.filter(i=>!filter||(filter===1?i<11||i>14:i>=11&&i<=14))
- $('#gallery').replaceChildren()
- document.querySelector("h2 sup").textContent=ids.length; ids.forEach(id=>{
- const b=poster(id,'piece reveal'+(id>=11&&id<=14?' wide':''))
- b.onclick=()=>show(id,ids);$('#gallery').append(b);observer.observe(b)
+ document.querySelector("h2 sup").textContent=ids.length
+ pieces.forEach(b=>{
+ const id=Number(b.dataset.id)
+ observer.unobserve(b)
+ b.hidden=!ids.includes(id)
+ b.classList.remove('visible')
+ if(!b.hidden){b.classList.add('reveal');b.onclick=()=>show(id,ids);observer.observe(b)}
  })
  all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===filter))
 }

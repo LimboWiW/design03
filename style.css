@@ -25,3 +25,5 @@ h1,h2{letter-spacing:-.068em;word-spacing:.045em}h1 em{letter-spacing:-.058em}
 @media(max-width:355px){.logo span{display:none}header .pill{font-size:11px}}
 @media(max-width:850px) and (min-width:721px){.logo{font-size:20px}header .pill{padding:10px 13px;font-size:13px}}
 #gallery{grid-auto-flow:dense}#about img{object-position:center;width:100%;aspect-ratio:1/1.1}@media(max-width:720px){#about img{aspect-ratio:4/5}}
+
+.piece[hidden]{display:none}
