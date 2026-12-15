@@ -98,3 +98,39 @@ all('.sample').forEach(b=>b.onclick=()=>show(Number(b.dataset.example),order))
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
 document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
 all('#services h2,details,#about>*').forEach(el=>{el.classList.add('reveal');observer.observe(el)})
+
+const reel=$('#reel'),video=$('#reel video'),play=$('.playback'),expand=$('.expand')
+let visible=false,manualPause=reduced.matches||Boolean(navigator.connection?.saveData),requested=false
+video.controls=false
+$('.filmbar').hidden=false
+function label(){play.textContent=video.paused?'Смотреть':'Пауза'}
+function syncVideo(){
+ if(document.hidden||viewer.open||talk.open||manualPause||!(visible||requested||document.fullscreenElement===reel||reel.classList.contains('enlarged')))video.pause()
+ else video.play().catch(label)
+}
+function togglePlay(){manualPause=!video.paused;syncVideo()}
+play.onclick=video.onclick=togglePlay
+video.onplay=video.onpause=label
+video.ontimeupdate=()=>$('.timeline div').style.transform='scaleX('+video.currentTime/12+')'
+$('#watch').onclick=()=>{
+ manualPause=false;requested=true;video.currentTime=0
+ reel.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+ play.focus({preventScroll:true});syncVideo()
+ setTimeout(()=>{requested=false;syncVideo()},1200)
+}
+function fullLabel(){expand.textContent=document.fullscreenElement===reel||reel.classList.contains('enlarged')?'Свернуть':'На весь экран'}
+expand.onclick=async()=>{
+ if(document.fullscreenElement===reel)await document.exitFullscreen()
+ else if(reel.classList.contains('enlarged'))reel.classList.remove('enlarged')
+ else if(!reel.requestFullscreen&&video.webkitEnterFullscreen)video.webkitEnterFullscreen()
+ else try{await reel.requestFullscreen()}catch{reel.classList.add('enlarged')}
+ fullLabel()
+}
+document.addEventListener('fullscreenchange',fullLabel)
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){reel.classList.remove('enlarged');fullLabel()}})
+document.addEventListener('visibilitychange',syncVideo)
+reduced.addEventListener('change',()=>{manualPause=reduced.matches;syncVideo()})
+for(const modal of [viewer,talk])new MutationObserver(syncVideo).observe(modal,{attributes:true,attributeFilter:['open']})
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.58;syncVideo()},{threshold:[0,.58]}).observe(video)
+else visible=true
+
